@@ -1,0 +1,244 @@
+:root {
+    --blue: #0056D2;
+    --navy: #002147;
+    --red: #E31E24;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Ensures footer stays at bottom */
+}
+
+/* Header & Navigation */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    height: 12vh;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-img { height: 50px; }
+.logo-text { font-size: 20px; line-height: 0.95; }
+.logo-text .bold { font-weight: 900; }
+
+.nav { display: flex; gap: 25px; align-items: center; }
+.nav a { text-decoration: none; color: #000; font-size: 20px; font-weight: 500;
+ }
+
+/* Responsive Headline with dynamic sizing */
+.hero {
+    flex: 1; /* Pushes footer down */
+    display: flex;
+    padding-left: 8%;
+    position: relative;
+    align-items: center;
+}
+
+.hero-left { flex: 1.5; z-index: 2; }
+
+.headline {
+    /* clamp(min, preferred, max) - perfectly responsive */
+    font-size: clamp(2.0rem, 5vw, 5.0rem); 
+    font-weight: 510; 
+    color: var(--blue);
+    line-height: 0.9;
+    letter-spacing: -0.5px;
+    margin-bottom: 6vh;
+    text-align: right;
+    gap: 30px;
+}
+
+.pipe { color: var(--red); font-weight: 200; margin-right: 3px;
+text-align: right; 
+display: inline-block;line-height: 1.2; }
+
+/* Content Grid Fix */
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 40px;
+    max-width: 1000px;
+}
+
+.intro-column { 
+    font-size: 1.1rem;
+    line-height: 1.4; 
+    color: #333;
+text-align:center; }
+.red-text { display: block; margin-top: 15px; color: var(--red); font-weight: 700;
+text-align: center; }
+
+.navy-info-box {
+    background: var(--navy);
+    color: #fff;
+    padding: 30px;
+    border-top-right-radius: 50px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: justify;
+    text-box: right; /* Aligns text to the right edge of the box */
+}
+
+/* Background & Corner Wedges */
+.top-right-accent {
+    position: absolute;
+    top: 0; right: 0;
+    width: 40px; height: 30px;
+    background: var(--blue);
+    border-bottom-left-radius: 70%;
+    z-index: 1;
+}
+
+/* --- The "L" Wedge (Bottom Left) --- */
+.footer-wedge-l {
+    position: fixed;
+    bottom: 80px; /* Sits exactly on top of the 80px footer */
+    left: 0;
+    width: 140px;
+    height: 140px;
+    background: var(--navy);
+    /* This creates the -shape joining the footer */
+    clip-path: polygon(0% 0%, 100% 100%, 0% 100%);
+    z-index: 1;
+    pointer-events: none; /* Allows clicks to pass through */
+}
+/* Perfect alignment for the footer bar to ensure they look joined */
+.footer-bar {
+    display: flex;
+    height: 80px;
+    width: 100%;
+    position: relative;
+    z-index: 10; /* Keeps footer above the wedge */
+}
+/* Sidebar Badge */
+.inaugural-badge {
+    position: absolute;
+    left: 0; top: 25%;
+    background: var(--red);
+    color: #fff;
+    padding: 12px;
+    width: 85px;
+    font-size: 11px;
+    font-weight: 700;
+    z-index: 10;
+}
+
+/* Footer & Location */
+.hero-right { flex: 1; display: flex; align-items: flex-end; justify-content: flex-end; }
+.main-student-img { max-height: 65vh; object-fit: contain; }
+
+.location-strip { text-align: center; padding: 15px; font-size: 13px; color: #666; }
+
+.footer-bar { display: flex; height: 80px; width: 100%; }
+.navy-btn, .blue-btn {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 700;
+}
+.navy-btn { background: var(--navy); }
+.blue-btn { background: var(--blue); }
+/* 1. Hide the actual checkbox from view */
+.menu-checkbox {
+    display: none;
+}
+
+/* 2. Hamburger Icon Styling */
+.burger-menu {
+    display: none; /* Hidden on Desktop */
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 100;
+}
+
+.burger-menu span {
+    width: 30px;
+    height: 3px;
+    background-color: var(--navy);
+    transition: 0.3s;
+}
+
+/* --- MOBILE RESPONSIVE LOGIC --- */
+@media (max-width: 992px) {
+    .burger-menu {
+        display: flex; /* Show icon on Mobile */
+    }
+
+   .nav {
+        position: fixed;
+        top: 0;
+        right: -100%; /* Hidden */
+        width: 100%;
+        height: 100vh;
+        background: var(--navy);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: 0.5s ease-in-out;
+        z-index: 75;
+    }
+
+    .nav a {
+        color: #fff;
+        font-size: 28px;
+        margin: 20px 0;
+        font-weight: 700;
+    }
+    /* 3. THE MAGIC PART: 
+       If the checkbox is checked, move the .nav to right: 0 */
+    /* Logic to show menu when burger is clicked */
+    .menu-checkbox:checked ~ .nav {
+        right: 0;
+    }
+
+    /* Animate Hamburger to X */
+    .menu-checkbox:checked ~ .burger-menu span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+        background-color: #fff;
+    }
+    .menu-checkbox:checked ~ .burger-menu span:nth-child(2) {
+        opacity: 0;
+    }
+    .menu-checkbox:checked ~ .burger-menu span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+        background-color: #fff;
+    }
+
+   @media (max-width: 768px) {
+    .arrow-wedge-bottom {
+        width: 150px; /* Shrinks the arrow on mobile */
+        height: 80px;
+        bottom: 160px; /* Adjust this if your footer buttons stack on mobile */
+    }
+}
+}
+/* Mobile View Adjustments */
+@media (max-width: 992px) {
+    .hero { flex-direction: column; padding: 20px; text-align: center; }
+    .content-grid { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .inaugural-badge { top: 12%; }
+    .nav { display: none; } /* Add burger menu logic later if needed */
+}
